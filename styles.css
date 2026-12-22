@@ -248,19 +248,39 @@ nav a:hover {
 
 #about-me .overlay {
     position: absolute;
-    top: 25%; /* Position from the top */
+    top: 36%; /* Position from the top */
     left: 0;
-    width: 45%; /* Adjusted width */
+    width: 52%; /* Adjusted width */
     transform: translateY(-50%); /* Center the text vertically */
     text-align: left; /* Align text to the left */
     box-sizing: border-box;
     padding: 20px; /* Add padding for better visibility */
-    margin-left: 20px;
+    margin-left: 3%;
 }
 
+/* Name, with a red rule under it, then the cities */
 #about-me h2 {
-    font-size: 36px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(44px, 5.4vw, 104px);
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+#about-me h2::after {
+    content: "";
+    display: block;
+    width: 1.6em;
+    height: 4px;
+    margin: 0.3em 0;
+    background-color: red;
+}
+
+#about-me p {
+    margin: 0;
+    font-size: clamp(18px, 1.7vw, 32px);
+    line-height: 1.4;
 }
 
 .gallery-container {
@@ -295,7 +315,7 @@ nav a:hover {
 /* Video grid styles */
 .video-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     grid-gap: 20px;
     padding: 20px;
 }
@@ -304,6 +324,20 @@ nav a:hover {
     position: relative;
     padding-bottom: 56.25%; /* Maintain 16:9 aspect ratio for videos */
     overflow: hidden;
+}
+
+/* One large, centered reel */
+.video-item {
+    width: 70%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.video-title {
+    margin: 0 0 14px;
+    text-align: center;
+    font-family: 'Lato', Arial, sans-serif;
+    font-size: 24px;
 }
 
 .video iframe {
@@ -551,11 +585,381 @@ footer {
     max-width: 30%; /* Set a maximum width; adjust as necessary */
 }
 
+/* Page colors are set explicitly so text never depends on the browser's defaults */
+:root {
+    color-scheme: light;
+}
+
+body {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Keeps the <picture> wrappers from affecting the gallery layout */
+.gallery picture {
+    display: contents;
+}
+
+/* Hamburger button: hidden on desktop */
+.menu-toggle {
+    display: none;
+}
 
 
+/* ==========================================================
+   MOBILE AND TABLET (960px and narrower)
+   Everything below leaves the desktop layout untouched.
+   ========================================================== */
+@media (max-width: 960px) {
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    /* Top bar */
+    nav,
+    nav:hover {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 64px;
+        background-color: #2d2b2c;
+        z-index: 1000;
+    }
+
+    .logo,
+    nav:hover .logo {
+        content: normal; /* cancels the desktop hover logo, which sticks after a tap */
+        margin: 0;
+        max-width: none;
+    }
+
+    #logo {
+        display: block;
+        height: 52px;
+        width: auto;
+        margin: 0 0 0 16px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        width: 48px;
+        height: 48px;
+        margin-right: 8px;
+        padding: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-toggle span {
+        width: 26px;
+        height: 3px;
+        border-radius: 2px;
+        background-color: #fff;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-open .menu-toggle span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-open .menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-open .menu-toggle span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Drop-down menu */
+    nav .nav-items,
+    nav:hover .nav-items {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        margin: 0;
+        background-color: #2d2b2c;
+        border-bottom: 3px solid red;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    nav.menu-open .nav-items,
+    nav.menu-open:hover .nav-items {
+        display: block;
+    }
+
+    nav li {
+        display: block;
+        margin: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    nav a,
+    nav:hover a,
+    nav a:hover {
+        display: block;
+        padding: 14px 20px;
+        font-size: 20px;
+        color: #fff;
+    }
+
+    /* The side dots cover the text on small screens; the menu replaces them */
+    .dot-navigation-overlay {
+        display: none;
+    }
+
+    /* About: photo first, text underneath */
+    #about-me {
+        padding-top: 64px;
+        background-color: #2d2b2c;
+    }
+
+    #about-me img {
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        object-position: 80% top;
+    }
+
+    #about-me .overlay {
+        position: static;
+        width: auto;
+        margin: 0;
+        padding: 24px 20px;
+    }
+
+    #about-me .overlay {
+        text-align: center;
+    }
+
+    #about-me h2 {
+        font-size: clamp(36px, 11vw, 64px);
+    }
+
+    #about-me h2::after {
+        margin: 0.3em auto;
+    }
+
+    #about-me p {
+        font-size: clamp(16px, 4.4vw, 24px);
+    }
+
+    /* Section headings */
+    h2 {
+        margin-left: 0;
+        font-size: 28px;
+    }
+
+    .resume-header {
+        gap: 12px;
+    }
+
+    .download-button {
+        margin: 4px 20px 4px 0;
+        padding: 12px 14px;
+    }
+
+    /* Reels */
+    .video-item {
+        width: 100%;
+    }
+
+    .video-title {
+        margin-bottom: 10px;
+        text-align: left;
+        font-size: 20px;
+    }
+
+    /* Gallery: swipe through large photos */
+    .gallery-container {
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 20px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .gallery {
+        gap: 12px;
+        padding: 12px 20px 20px;
+    }
+
+    .gallery img {
+        width: 68vw;
+        max-width: 300px;
+        margin: 0;
+        scroll-snap-align: start;
+    }
+
+    /* The second set of photos only exists for the desktop auto-scroll */
+    .gallery picture:nth-child(n + 6) {
+        display: none;
+    }
+
+    /* Credits: each table row becomes a stacked entry */
+    table {
+        display: block;
+        width: auto;
+        margin: 0 20px;
+    }
+
+    tbody {
+        display: block;
+    }
+
+    .table-row {
+        display: block;
+        position: relative;
+        padding: 12px 52px 12px 0;
+    }
+
+    .table-row td {
+        display: inline;
+        padding: 0;
+        color: #444;
+    }
+
+    .table-row td:first-child {
+        display: block;
+        font-size: 18px;
+        font-weight: bold;
+        color: #000;
+    }
+
+    .table-row td:nth-child(n + 2):has(+ td:not(.toggle-cell))::after {
+        content: "\00b7";
+        margin: 0 2px 0 6px;
+        color: red;
+        font-weight: bold;
+    }
+
+    .toggle-button {
+        position: absolute;
+        top: 6px;
+        right: 0;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        font-size: 26px;
+        line-height: 44px;
+        color: red;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .hidden-row.show-row {
+        display: block;
+        max-height: none;
+    }
+
+    .hidden-row td {
+        display: block;
+        padding: 12px 0;
+    }
+
+    .hidden-row ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+    /* Contact */
+    .contact {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        margin: 16px 20px 24px;
+        padding: 16px;
+    }
+
+    .contact p {
+        margin-top: 0;
+    }
+
+    .contact iframe {
+        height: 700px;
+    }
+
+    /* Footer */
+    footer {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .social-media-icons {
+        gap: 20px;
+    }
+
+    .social-media-icons img {
+        display: block;
+        width: 44px;
+        height: 44px;
+    }
+
+    .footer-copyright {
+        max-width: none;
+        text-align: center;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    #about-me img {
+        aspect-ratio: 1 / 1;
+    }
+}
 
 
+/* ==========================================================
+   DARK MODE (phones and tablets set to dark)
+   Desktop always keeps the original light design.
+   ========================================================== */
+@media (max-width: 960px) and (prefers-color-scheme: dark) {
 
+    :root {
+        color-scheme: dark;
+    }
 
+    body {
+        background-color: #1b1a1b;
+        color: #f2f2f2;
+    }
 
+    hr.solid {
+        border-width: 3px 0 0;
+    }
 
+    .table-row td {
+        color: #c8c8c8;
+    }
+
+    .table-row td:first-child {
+        color: #fff;
+    }
+
+    .toggle-button,
+    .toggle-button:hover,
+    .table-row td:nth-child(n + 2):has(+ td:not(.toggle-cell))::after {
+        color: #ff6b6b;
+    }
+
+    .download-button {
+        background-color: #1b1a1b;
+        color: #fff;
+    }
+
+    .contact {
+        background-color: #262526;
+        color: #f2f2f2;
+    }
+
+    /* The Google Form itself is always light */
+    .contact iframe {
+        background-color: #fff;
+        color-scheme: light;
+    }
+}

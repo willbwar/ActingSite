@@ -1,0 +1,7 @@
+{
+  "name": "acting-site",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  }
+}

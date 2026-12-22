@@ -1,5 +1,8 @@
 // script.js
 
+// Matches the mobile breakpoint in styles.css
+const smallScreen = window.matchMedia("(max-width: 960px)");
+
 
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -19,8 +22,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (targetSection) {
                 // Scroll to the target section smoothly
+                // (on small screens, leave room for the fixed top bar)
+                const barHeight = smallScreen.matches ? document.querySelector("nav").offsetHeight : 0;
                 window.scrollTo({
-                    top: targetSection.offsetTop,
+                    top: targetSection.offsetTop - barHeight,
                     behavior: "smooth"
                 });
             } else {
@@ -43,7 +48,27 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
+// Hamburger menu (small screens only)
 const menuToggle = document.querySelector('.menu-toggle');
+const navBar = document.querySelector('nav');
+
+function setMenu(open) {
+    navBar.classList.toggle('menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
+menuToggle.addEventListener('click', () => setMenu(!navBar.classList.contains('menu-open')));
+
+// Close after choosing a section, tapping elsewhere, or pressing Escape
+document.querySelectorAll('.nav-items a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', event => {
+    if (!navBar.contains(event.target)) setMenu(false);
+});
+window.addEventListener('blur', () => setMenu(false)); // taps inside the video or form frames
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setMenu(false);
+});
 
 
 
@@ -97,6 +122,7 @@ const galleryContainer = document.querySelector('.gallery-container');
 let scrollAmount = 0;
 
 const autoScroll = () => {
+    if (smallScreen.matches) return; // on small screens the gallery is swiped by hand
     if (scrollAmount < galleryContainer.scrollWidth - galleryContainer.clientWidth) {
         scrollAmount += 0.25; // adjust scrolling speed if necessary
         galleryContainer.scrollTo(scrollAmount, 0);
