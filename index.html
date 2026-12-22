@@ -10,7 +10,7 @@
   <script src="script.js" defer></script>
 
   <title>Will Warner - Actor</title>
-  <link rel="icon" type="image/x-icon" href="photos/favicon.png">
+  <link rel="icon" type="image/png" href="photos/favicon-headshot4.png">
 </head>
 
 <body>
@@ -27,7 +27,10 @@
       <div class="logo">
         <img id="logo" src="photos/logo-white.png" alt="Logo">
       </div>
-      <ul class="nav-items">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-items" id="nav-menu">
         <li id="navitem"><a href="#reels">Reels</a></li>
         <li id="navitem"><a href="#gallery">Gallery</a></li>
         <li id="navitem"><a href="#resume">Experience</a></li>
@@ -39,9 +42,8 @@
     <section id="about-me">
       <img src="photos/header-graybackground.png" alt="Will Warner">
       <div class="overlay fade-in">
-        <h2>About Will</h2>
-        <p>Will Warner, a seasoned actor with a BFA from the University of Oklahoma, seamlessly blends his passion for improv and sketch comedy with meticulous character preparation and a versatile range of on-camera and stage skills. He brings
-          compelling, dynamic, and meaningful characters to life. Off-set, Will enjoys reading, hiking, cooking, and diving into the culinary challenges of Julia Child's cookbooks.</p>
+        <h2>WILL WARNER</h2>
+        <p>Based in New York, Denver, &amp; Oklahoma City</p>
       </div>
     </section>
 
@@ -52,10 +54,13 @@
       <h2>Reels</h2>
       <div class="video-grid">
         <!-- Include video embed codes or links to your videos -->
-        <!-- Video 1 -->
-        <div class="video">
-          <iframe width="560" height="315" src="https://www.youtube.com/embed/txbrZurcLfY?si=9P6cS3aY6gf-KXmY" title="YouTube video player" frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <!-- Narrative Reel -->
+        <div class="video-item">
+          <h3 class="video-title">Narrative Reel</h3>
+          <div class="video">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/d-6sMZ9GdEk" title="Narrative Reel" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
         </div>
         <!-- Audio Clip 2 -->
         <!-- <div class="mp3-player">
@@ -64,13 +69,6 @@
             Your browser does not support the audio element.
           </audio>
         </div> -->
-        <!-- Video 3 -->
-        <div class="video">
-          <iframe width="560" height="315" src="https://www.youtube.com/embed/6IOAEv4uGAM?si=iI6G44aY9KlXR-eP" title="YouTube video player" frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-
-
         <!-- Video 4 -->
         <!--
                 <div class="video">
@@ -102,16 +100,16 @@
         </div>
         <div class="gallery-container">
           <div class="gallery">
-            <img src="photos/headshot1.png" alt="Will Warner smiling">
-            <img src="photos/headshot2.png" alt="Will Warner straight-faced">
-            <img src="photos/headshot3.png" alt="Will Warner smiling with glasses">
-            <img src="photos/headshot4.png" alt="Will Warner with raised eyebrows">
-            <img src="photos/headshot5.png" alt="Will Warner with a mustache">
-            <img src="photos/headshot1.png" alt="Will Warner smiling">
-            <img src="photos/headshot2.png" alt="Will Warner straight-faced">
-            <img src="photos/headshot3.png" alt="Will Warner smiling with glasses">
-            <img src="photos/headshot4.png" alt="Will Warner with raised eyebrows">
-            <img src="photos/headshot5.png" alt="Will Warner with a mustache">
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot1.jpg"><img src="photos/headshot1.png" alt="Will Warner smiling"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot2.jpg"><img src="photos/headshot2.png" alt="Will Warner straight-faced"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot3.jpg"><img src="photos/headshot3.png" alt="Will Warner smiling with glasses"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot4.jpg"><img src="photos/headshot4.png" alt="Will Warner with raised eyebrows"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot5.jpg"><img src="photos/headshot5.png" alt="Will Warner with a mustache"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot1.jpg"><img src="photos/headshot1.png" alt="Will Warner smiling"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot2.jpg"><img src="photos/headshot2.png" alt="Will Warner straight-faced"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot3.jpg"><img src="photos/headshot3.png" alt="Will Warner smiling with glasses"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot4.jpg"><img src="photos/headshot4.png" alt="Will Warner with raised eyebrows"></picture>
+            <picture><source media="(max-width: 960px)" srcset="photos/mobile/headshot5.jpg"><img src="photos/headshot5.png" alt="Will Warner with a mustache"></picture>
           </div>
         </div>
       </div>
@@ -125,18 +123,123 @@
       <div class="resume-entry">
         <div class="resume-header">
           <h2>Film & TV</h2>
-          <a href="files/WillWarnerFilmResume.pdf" download="Isabella-Colosimo-Resume-2024.pdf" target="_blank">
+          <a href="files/WillWarnerFilmResume.pdf" download="Will-Warner-Resume.pdf" target="_blank">
             <button class="download-button">Download Resume</button>
           </a>
         </div>
         <div class="resume-content">
           <table>
             <tr class="table-row">
+              <td>Interloper</td>
+              <td>Independent Series</td>
+              <td>Series Regular</td>
+              <td>Breaking Motion</td>
+            </tr>
+            <tr class="table-row">
+              <td>Off The Face of the Earth</td>
+              <td>Short</td>
+              <td>Lead</td>
+              <td>Alejandro Padilla</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
+            </tr>
+            <tr class="hidden-row">
+              <td colspan="4">
+                Playing a young man trying to convince his sister to return home she ran away years earlier, Will plays across from Avery Baker in this heartfelt story about a broken family.
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td>Jumping Off Point</td>
+              <td>Short</td>
+              <td>Lead</td>
+              <td>Andrew Olsen</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
+            </tr>
+            <tr class="hidden-row">
+              <td colspan="4">
+                This modern parable challenged Will with the portrayal of a young but recovering alcoholic working to regain himself and his life when confronted with the shock of a baby on the way.
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td>C'mon Cowboy Cry</td>
+              <td>Short</td>
+              <td>Lead</td>
+              <td>Carson Sanders</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
+            </tr>
+            <tr class="hidden-row">
+              <td colspan="4">
+                Will brought to life a young cowboy, struggling with a failing marriage in this drama about two people who fell in love before their time, and now seek to extricate themselves from one another. His performance alongside Cinematography
+                by Grayson Harjo, tells a heartfelt Oklahoma tale about young marriages, grief, and recuperation.
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td>McDonald's Man</td>
+              <td>Short</td>
+              <td>Lead</td>
+              <td>Collin Colaizzi</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
+            </tr>
+            <tr class="hidden-row">
+              <td colspan="4">
+                In his first film with director Collin Colaizzi, Will plays the titular antagonist in this high school comedy about a bully who challenges his victim to an eating competition.
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td>Bomb Shop</td>
+              <td>Film</td>
+              <td>Supporting</td>
+              <td>Liam Podos</td>
+            </tr>
+            <tr class="table-row">
+              <td>Franz</td>
+              <td>Film</td>
+              <td>Supporting</td>
+              <td>Collin Colaizzi</td>
+            </tr>
+            <tr class="table-row">
+              <td>God Loves Us When We Dance</td>
+              <td>Short</td>
+              <td>Supporting</td>
+              <td>Emma Woodward</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
+            </tr>
+            <tr class="hidden-row">
+              <td colspan="4">
+                Portraying an opportunistic, software student from a prestigious east-coast school, Will excels in this sci-fi romance exploring emerging technologies and their disconnect from real-world consequences.
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td>SHOWCASE</td>
+              <td>SAG-Short</td>
+              <td>Supporting</td>
+              <td>Collin Colaizzi</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
+            </tr>
+            <tr class="hidden-row">
+              <td colspan="4">
+                In a third production by Collin Colaizzi, Will was tasked with transfixing audiences in the opening moments of the movie. He wrote an original musical theatre ballad, combining his abilities as an actor with his writing and singing
+                expertise.
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td>Strangers May Kiss</td>
+              <td>Feature</td>
+              <td>Supporting</td>
+              <td>Collin Colaizzi</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
+            </tr>
+            <tr class="hidden-row">
+              <td colspan="4">
+                <!-- img src="photos/headshot1.png" alt="More Information" class="info-image" -->
+                In his second film with Colaizzi, Will returns as a college freshman sharing his disillusionment and wisdom with his younger friends, who, following his advice, engage in reckless behavior that destroys their fragile relationships.
+              </td>
+            </tr>
+            <tr class="table-row">
               <td>Killers of the Flower Moon</td>
               <td>SAG Feature</td>
               <td>Jesse Plemons Stand-In</td>
               <td>Martin Scorsese</td>
-              <td><button class="toggle-button">+</button></td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
@@ -149,7 +252,7 @@
               <td>SAG Feature</td>
               <td>Regular Stand-In</td>
               <td>Sean McNamara</td>
-              <td><button class="toggle-button">+</button></td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
@@ -158,96 +261,11 @@
               </td>
             </tr>
             <tr class="table-row">
-              <td>SHOWCASE</td>
-              <td>SAG-Short</td>
-              <td>Supporting</td>
-              <td>Collin Colaizzi</td>
-              <td><button class="toggle-button">+</button></td>
+              <td>Burnt Toast Sketch Shorts</td>
+              <td>Digital Shorts</td>
+              <td>Recurring/Writer</td>
+              <td>Burnt Toast Media</td>
             </tr>
-            <tr class="hidden-row">
-              <td colspan="4">
-                In a third production by Collin Colaizzi, Will was tasked with transfixing audiences in the opening moments of the movie. He wrote an original musical theatre ballad, combining his abilities as an actor with his writing and singing
-                expertise.
-              </td>
-            </tr>
-            <tr class="table-row">
-              <td>Strangers May Kiss</th>
-              <td>Feature</th>
-              <td>Supporting</th>
-              <td>Colin Colaizzi</th>
-              <td><button class="toggle-button">+</button></td>
-            </tr>
-            <tr class="hidden-row">
-              <td colspan="4">
-                <!-- img src="photos/headshot1.png" alt="More Information" class="info-image" -->
-                In his second film with Colaizzi, Will returns as a college freshman sharing his disillusionment and wisdom with his younger friends, who, following his advice, engage in reckless behavior that destroys their fragile relationships.
-              </td>
-            </tr>
-            <tr class="table-row">
-              <td>God Loves Us When We Dance</td>
-              <td>Short</td>
-              <td>Supporting</td>
-              <td>Emma Woodward</td>
-              <td><button class="toggle-button">+</button></td>
-            </tr>
-            <tr class="hidden-row">
-              <td colspan="4">
-                Portraying an opportunistic, software student from a prestigious east-coast school, Will excels in this sci-fi romance exploring emerging technologies and their disconnect from real-world consequences.
-              </td>
-            </tr>
-            <tr class="table-row">
-              <td>C'mon Cowboy Cry</td>
-              <td>Short</td>
-              <td>Lead</td>
-              <td>Carson Sanders</td>
-              <td><button class="toggle-button">+</button></td>
-            </tr>
-            <tr class="hidden-row">
-              <td colspan="4">
-                Will brought to life a young cowboy, struggling with a failing marriage in this drama about two people who fell in love before their time, and now seek to extricate themselves from one another. His performance alongside Cinematography
-                by Grayson Harjo, tells a heartfelt Oklahoma tale about young marriages, grief, and recuperation.
-              </td>
-            </tr>
-            <tr class="table-row">
-              <td>Off The Face of the Earth</td>
-              <td>Short</td>
-              <td>Lead</td>
-              <td>Alejandro Padilla</td>
-              <td><button class="toggle-button">+</button></td>
-            </tr>
-            <tr class="hidden-row">
-              <td colspan="4">
-                Playing a young man trying to convince his sister to return home she ran away years earlier, Will plays across from Avery Baker in this heartfelt story about a broken family.
-              </td>
-            </tr>
-            <tr class="table-row">
-              <td>Jumping Off Point</td>
-              <td>Short</td>
-              <td>Lead</td>
-              <td>Andrew Olsen</td>
-              <td><button class="toggle-button">+</button></td>
-            </tr>
-            <tr class="hidden-row">
-              <td colspan="4">
-                This modern parable challenged Will with the portrayal of a young but recovering alcoholic working to regain himself and his life when confronted with the shock of a baby on the way.
-              </td>
-            </tr>
-
-            <tr class="table-row">
-              <td>McDonald's Man</td>
-              <td>Short</td>
-              <td>Lead</td>
-              <td>Collin Colaizzi</td>
-              <td><button class="toggle-button">+</button></td>
-            </tr>
-            <tr class="hidden-row">
-              <td colspan="4">
-                In his first film with director Collin Colaizzi, Will plays the titular antagonist in this high school comedy about a bully who challenges his victim to an eating competition.
-              </td>
-            </tr>
-
-
-
           </table>
         </div>
       </div>
@@ -257,13 +275,12 @@
         </div>
         <div>
           <table>
-
             <tr class="table-row">
-              <td>Burnt Toast Sketch Show</th>
-              <td>Performer/Writer</th>
-              <td>Frigid NY</th>
-              <td>Emma Woodward & Sarah Santamaria</th>
-              <td><button class="toggle-button">+</button></td>
+              <td>Burnt Toast Sketch Show</td>
+              <td>Performer/Writer</td>
+              <td>UCB - BCC - Frigid NY</td>
+              <td>Emma Woodward & Sarah Santamaria</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
@@ -272,11 +289,16 @@
               </td>
             </tr>
             <tr class="table-row">
-              <td>A Midsummer Night's Dream</th>
-              <td>Theseus</th>
-              <td>Weitzenhoffer Theatre</th>
-              <td>Judith Pender</th>
-              <td><button class="toggle-button">+</button></td>
+              <td>Burnt Toast: World Tour</td>
+              <td>Performer/Writer</td>
+              <td>Toronto - Montreal - Philadelphia - DC</td>
+            </tr>
+            <tr class="table-row">
+              <td>A Midsummer Night's Dream</td>
+              <td>Theseus</td>
+              <td>Weitzenhoffer Theatre</td>
+              <td>Judith Pender</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
@@ -285,11 +307,11 @@
               </td>
             </tr>
             <tr class="table-row">
-              <td>The Trial</th>
-              <td>Dr. Grace</th>
-              <td>Gilson Lab Theatre</th>
-              <td>Joe Alberti</th>
-              <td><button class="toggle-button">+</button></td>
+              <td>The Trial</td>
+              <td>Dr. Huld</td>
+              <td>Gilson Lab Theatre</td>
+              <td>Joe Alberti</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
@@ -298,24 +320,23 @@
               </td>
             </tr>
             <tr class="table-row">
-              <td>Scapino!</th>
-              <td>Waiter - Swing: Ottavio & Sylvestro</th>
-              <td>Gilson Lab Theatre</th>
-              <td>Judith Pender</th>
-              <td><button class="toggle-button">+</button></td>
+              <td>A Christmas Carol</td>
+              <td>Ensemble - Understudy</td>
+              <td>Brackett Stage</td>
+              <td>Tom Orr</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
-                In Frank Dunlop’s adaptation, Will explored Commedia Dell'arte and clowning work to portray a waiter and both of the young lovers who he understudied. This work led him to discover a love for bold character creation that extends into
-                his current comedic work.
+                Will memorized the tracks of 9 male characters in the play, prepared alongside his own ensemble work, to step in at any time to cover each track.
               </td>
             </tr>
             <tr class="table-row">
-              <td>Blood Wedding</th>
-              <td>Young Man - Swing: The Groom, Leonardo </th>
-              <td>Weitzenhoffer Theatre</th>
+              <td>Blood Wedding</td>
+              <td>Young Man - Swing: The Groom, Leonardo </td>
+              <td>Weitzenhoffer Theatre</td>
               <td>Sara Guerrero</td>
-              <td><button class="toggle-button">+</button></td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
@@ -324,15 +345,22 @@
               </td>
             </tr>
             <tr class="table-row">
-              <td>A Christmas Carol</th>
-              <td>Ensemble - Understudy</th>
-              <td>Brackett Stage</th>
-              <td>Tom Orr</td>
-              <td><button class="toggle-button">+</button></td>
+              <td>Les Misérables</td>
+              <td>Jean Valjean</td>
+              <td>Arvada Center Youth</td>
+              <td>Tami LoSasso</td>
+            </tr>
+            <tr class="table-row">
+              <td>Scapino!</td>
+              <td>Waiter - Swing: Ottavio & Sylvestro</td>
+              <td>Gilson Lab Theatre</td>
+              <td>Judith Pender</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
-                Will memorized the tracks of 9 male characters in the play, prepared alongside his own ensemble work, to step in at any time to cover each track.
+                In Frank Dunlop’s adaptation, Will explored Commedia Dell'arte and clowning work to portray a waiter and both of the young lovers who he understudied. This work led him to discover a love for bold character creation that extends into
+                his current comedic work.
               </td>
             </tr>
             <tr class="table-row">
@@ -340,7 +368,7 @@
               <td>Performer/Writer</td>
               <td>OU Studio 317</td>
               <td>Sarah Santamaria</td>
-              <td><button class="toggle-button">+</button></td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
@@ -348,18 +376,17 @@
               </td>
             </tr>
             <tr class="table-row">
-              <td>The Boy and the Bear</th>
-              <td>Boy</th>
-              <td>Gilson Lab Theatre - Virtual</th>
-              <td>Michael Darmon</th>
-              <td><button class="toggle-button">+</button></td>
+              <td>The Boy and the Bear</td>
+              <td>Boy</td>
+              <td>Gilson Lab Theatre - Virtual</td>
+              <td>Michael Darmon</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
                 Performing during Covid led to a unique theatre experience as Will navigated the unexpected constraints of a global pandemic. The heartfelt show provided a bright spot in a dark time.
               </td>
             </tr>
-
           </table>
         </div>
       </div>
@@ -370,10 +397,10 @@
         <div>
           <table>
             <tr class="table-row">
-              <td>BFA: Drama</th>
-              <td>University of Oklahoma</th>
-              <td>Emphasis in Acting & Dramaturgy - Minor in English Writing</th>
-              <td><button class="toggle-button">+</button></td>
+              <td>BFA: Drama</td>
+              <td>University of Oklahoma</td>
+              <td>Emphasis in Acting & Dramaturgy - Minor in English Writing</td>
+              <td class="toggle-cell"><button class="toggle-button" aria-label="Show details">+</button></td>
             </tr>
             <tr class="hidden-row">
               <td colspan="4">
@@ -382,17 +409,29 @@
                     <li></strong>Acting, <i>Alissa Branch & Judith Pender</i></li>
                 <li> Improv for the Actor, <i>Madison Niederhauser</i></li>
                 <li> Voice & Movement, <i>Joe Alberti & Genoa Davidson</i></li>
-                <li> Acting for the Camera, <i>Daryl Cox</i> </li>
-                <li> Auditioning for Film and Television, <i>Chris Freihofer, CSA</i></li>
                 <li> Stage Combat Workshop, <i>Kriss Kuss</i>.</li>
                 </ul>
 
               </td>
             </tr>
             <tr class="table-row">
-              <td>Dramatic Improv</th>
-              <td>David Garelik</th>
-              <td>Brooklyn, NY</th>
+              <td>Acting for Camera</td>
+              <td>Darryl Cox</td>
+              <td>The Actor Factory</td>
+            </tr>
+            <tr class="table-row">
+              <td>Auditioning for Film/TV</td>
+              <td>Chris Freihofer, CSA</td>
+              <td>The Actor Factory</td>
+            </tr>
+            <tr class="table-row">
+              <td>Dramatic Improv</td>
+              <td>David Garelik</td>
+              <td>Brooklyn, NY</td>
+            </tr>
+            <tr class="table-row">
+              <td>Michael Chekhov Technique</td>
+              <td>Kristen Cerelli</td>
             </tr>
           </table>
         </div>
@@ -404,20 +443,20 @@
         <div>
           <table>
             <tr class="table-row">
-              <td>Dialects</th>
-              <td>Texas - Southern - Irish - Scottish - New York - Boston - RP - Cockney</th>
+              <td>Dialects</td>
+              <td>Texas - Southern - Irish - Scottish - New York - Boston - Standard British - RP - Cockney - German</td>
             </tr>
             <tr class="table-row">
-              <td>Special Skills</th>
-              <td>Driver's License - Improv - Singing - Guitar - Bouldering - Basic Tumbling - Lacrosse - Competitive Swimming - Spanish (Conversational)</th>
+              <td>Special Skills</td>
+              <td>Driver's License - US Passport - Improv - Singing (Tenor) - Guitar - Bouldering - Basic Tumbling - Lacrosse - Soccer (10 years) - Cycling - Competitive Swimming - Spanish (Conversational)</td>
             </tr>
             <tr class="table-row">
-              <td>Fight/Weapons</th>
-              <td>Wrestling (6 years) - Firearms Experience - Historical Fencing (HEMA)</th>
+              <td>Fight/Weapons</td>
+              <td>Wrestling (6 years) - Stage Combat - Firearms Experience - Historical Fencing (HEMA)</td>
             </tr>
             <tr class="table-row">
-              <td>Dance</th>
-              <td>Ballroom, Swing, Period Dance, Basic Ballet, Basic Modern</th>
+              <td>Dance</td>
+              <td>Ballroom, Swing, Period Dance, Basic Ballet, Basic Modern</td>
             </tr>
 
           </table>
