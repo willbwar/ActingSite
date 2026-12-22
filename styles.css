@@ -816,7 +816,12 @@ body {
     .table-row {
         display: block;
         position: relative;
-        padding: 12px 52px 12px 0;
+        padding: 12px 0;
+    }
+
+    /* Leave room for the + button */
+    .table-row:has(.toggle-cell) {
+        padding-right: 52px;
     }
 
     .table-row td {
